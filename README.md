@@ -1,5 +1,7 @@
 # PhishGuard
 
+**[Live Demo](https://phishguard-dwy.pages.dev/)**
+
 PhishGuard helps people inspect suspicious links, messages, recruitment offers, and QR images before opening a destination or acting on a request. The website and Chrome/Edge extension run deterministic checks locally and explain the evidence they show.
 
 ![PhishGuard homepage with its animated shield and inspection tools](docs/screenshots/home.png)

@@ -49,9 +49,15 @@ Check for `Content-Security-Policy` with `connect-src 'none'` and `frame-ancesto
 4. Use inert samples to exercise all four tools. Inspect `https://support.paypal.com.accounts.example.org/` as a URL, use ?Reply to confirm receipt, and never share your OTP? in the message tool, paste a mock training-fee request in the job tool, and choose a local image of a QR code containing `https://example.org/`. Verify the exact domain, evidence, form clearing, mobile navigation, and direct loading of `/#inspect-url`. In DevTools, confirm the Network panel shows only assets from the deployed origin and the Application panel shows no scan storage.
 5. Save the verified URL, deployment ID, ZIP checksum, and ZIP. In the new repository's README, add a **Live website** Markdown link beneath the introduction using the verified HTTPS origin. Review the one-file diff, commit that change, and push it to the new repository.
 
+## Production verification
+
+The [live deployment](https://phishguard-dwy.pages.dev/) returned all 15 public files byte-for-byte from the approved release. The HTTP request redirected to HTTPS and the five configured security headers matched on every served file.
+
+The SHA-256 of the deployed ZIP is `46821ae8452e28b0118b5f020b1d3aef358bfcb30f2eaf6bf7fd47d683f7bf6f`. Cloudflare shows the deployment ID and production history in the Pages dashboard.
+
 ## Rollback
 
-In the Pages project, open **Deployments**, open the menu for a previous successful production deployment, and choose **Rollback to this deployment**. If the earlier deployment has expired, upload the retained known-good ZIP as a new production deployment. Repeat the HTTPS, headers, navigation, and tool checks. [Cloudflare rollback guide](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+In the Pages project, open **Deployments**, open the menu for a previous successful production deployment, and choose **Rollback to this deployment**. If the earlier deployment has expired, upload the retained known-good ZIP as a new production deployment. Repeat the HTTPS, headers, navigation, and tool checks. The first production deployment has no earlier production target. Keep each verified ZIP and its checksum for a manual redeployment. [Cloudflare rollback guide](https://developers.cloudflare.com/pages/configuration/rollbacks/)
 
 ## Chrome and Edge extension scope
 

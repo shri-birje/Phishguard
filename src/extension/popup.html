@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PhishGuard</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="./icons/32.png" width="32" height="32" alt="" /><strong
+          >PhishGuard</strong
+        >
+      </div>
+      <fieldset class="theme-control" aria-label="Color theme">
+        <label>
+          <input type="radio" name="color-theme" value="light" checked />
+          <span>Light</span>
+        </label>
+        <label>
+          <input type="radio" name="color-theme" value="dark" />
+          <span>Dark</span>
+        </label>
+      </fieldset>
+    </header>
+    <main>
+      <section>
+        <h1>Inspect a link</h1>
+        <p>Check the current tab or paste a URL.</p>
+
+        <button id="current" class="primary" type="button">
+          Check this website
+        </button>
+      </section>
+      <details id="manual">
+        <summary>Or analyze a URL</summary>
+        <form id="form" novalidate>
+          <label for="url">Full web address</label
+          ><input
+            id="url"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="2048"
+            placeholder="https://example.com"
+          /><button type="submit">Analyze URL</button>
+        </form>
+      </details>
+      <section
+        id="result"
+        hidden
+        aria-live="polite"
+        aria-atomic="true"
+      ></section>
+      <button id="clear" type="button">Clear input and result</button>
+      <footer>
+        <strong>On your device</strong>
+        <p>
+          Scans stay in this popup. Results describe local URL indicators and
+          cannot guarantee safety.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

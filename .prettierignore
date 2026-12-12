@@ -1,0 +1,23 @@
+# Generated or upstream files
+package-lock.json
+src/engine/data/unicode-16.0.0.json
+src/engine/data/UNICODE-LICENSE.txt
+public/third-party-notices.txt
+
+/scripts/m11/baseline/
+
+/scripts/semantic/concepts.json
+/scripts/semantic/fixtures.json
+
+/scripts/semantic/notices.txt
+
+/scripts/recruitment/challenge.json
+/scripts/recruitment/protocol.json
+
+/scripts/quality/baseline/message/
+/scripts/quality/baseline/recruitment/
+
+/scripts/m15/baseline/engine/
+/scripts/m15/baseline/context/
+/scripts/m15/baseline/message/
+/scripts/m15/baseline/recruitment/

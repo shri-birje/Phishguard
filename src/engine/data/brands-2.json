@@ -1,0 +1,187 @@
+﻿{
+  "version": "brands-2",
+  "entries": [
+    {
+      "brand": "Apple",
+      "tokens": ["apple"],
+      "official": ["apple.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "GitHub",
+      "tokens": ["github"],
+      "official": ["github.com"],
+      "related": ["github.io"],
+      "authorized": []
+    },
+    {
+      "brand": "Google",
+      "tokens": ["google"],
+      "official": ["google.com", "about.google"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "Microsoft",
+      "tokens": ["microsoft"],
+      "official": ["microsoft.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "OPPO",
+      "tokens": ["oppo"],
+      "official": ["oppo.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "PayPal",
+      "tokens": ["paypal"],
+      "official": ["paypal.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "SBI",
+      "tokens": ["sbi"],
+      "official": ["sbi.bank.in", "bank.sbi", "onlinesbi.sbi"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "HDFC Bank",
+      "tokens": ["hdfc"],
+      "official": ["hdfc.bank.in"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "ICICI Bank",
+      "tokens": ["icici"],
+      "official": ["icici.bank.in", "icicibank.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "PhonePe",
+      "tokens": ["phonepe"],
+      "official": ["phonepe.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "Paytm",
+      "tokens": ["paytm"],
+      "official": ["paytm.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "LinkedIn",
+      "tokens": ["linkedin"],
+      "official": ["linkedin.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "Naukri",
+      "tokens": ["naukri"],
+      "official": ["naukri.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "Indeed",
+      "tokens": ["indeed"],
+      "official": ["indeed.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "Internshala",
+      "tokens": ["internshala"],
+      "official": ["internshala.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "Infosys",
+      "tokens": ["infosys"],
+      "official": ["infosys.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "TCS",
+      "tokens": ["tcs"],
+      "official": ["tcs.com"],
+      "related": [],
+      "authorized": ["ibegin.tcsapps.com"]
+    },
+    {
+      "brand": "Wipro",
+      "tokens": ["wipro"],
+      "official": ["wipro.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "Accenture",
+      "tokens": ["accenture"],
+      "official": ["accenture.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "Amazon",
+      "tokens": ["amazon"],
+      "official": ["amazon.in", "amazon.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "Flipkart",
+      "tokens": ["flipkart"],
+      "official": ["flipkart.com"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "UIDAI",
+      "tokens": ["uidai", "aadhaar"],
+      "official": ["uidai.gov.in"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "DigiLocker",
+      "tokens": ["digilocker"],
+      "official": ["digilocker.gov.in"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "India Post",
+      "tokens": ["indiapost"],
+      "official": ["indiapost.gov.in"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "RBI",
+      "tokens": ["rbi"],
+      "official": ["rbi.org.in"],
+      "related": [],
+      "authorized": []
+    },
+    {
+      "brand": "IRCTC",
+      "tokens": ["irctc"],
+      "official": ["irctc.com", "irctc.co.in"],
+      "related": [],
+      "authorized": []
+    }
+  ]
+}

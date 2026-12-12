@@ -1,0 +1,138 @@
+@import "../ui/tokens.css";
+
+:root {
+  font: 0.875rem/1.5 var(--font-ui);
+  color: var(--ink);
+  background: var(--canvas);
+}
+body {
+  width: 366px;
+  max-width: 100vw;
+  margin: 0;
+  max-height: 580px;
+  overflow-y: auto;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px var(--space-4);
+  background: var(--header);
+  color: var(--header-ink);
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 1.15rem;
+  letter-spacing: -0.035em;
+}
+main {
+  padding: var(--space-4);
+}
+h1 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+h2 {
+  color: var(--outcome);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  margin: 0 0 var(--space-3);
+}
+h3 {
+  font-size: 0.875rem;
+  margin: var(--space-2) 0;
+}
+p {
+  color: var(--muted);
+  margin: var(--space-2) 0 var(--space-3);
+}
+#current,
+#clear {
+  width: 100%;
+}
+details {
+  margin-top: var(--space-3);
+}
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+  min-height: 44px;
+  padding: 10px 0;
+}
+details[open] > :not(summary) {
+  animation: disclosure var(--motion-fast) ease-out;
+}
+form {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-small);
+  background: var(--subtle);
+  color: var(--ink);
+}
+label {
+  font-weight: 650;
+}
+#result {
+  --outcome: var(--neutral);
+  --outcome-bg: var(--subtle);
+  padding: var(--space-4);
+  margin-top: var(--space-2);
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--outcome);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+  animation: enter var(--motion-in) var(--ease-out);
+}
+#result[data-verdict="high-risk-indicators"] {
+  --outcome: var(--danger);
+  --outcome-bg: var(--danger-bg);
+}
+#result[data-verdict="suspicious-indicators"] {
+  --outcome: var(--warn);
+  --outcome-bg: var(--warn-bg);
+}
+#result > p:first-child {
+  font-size: 0.75rem;
+  margin-top: 0;
+}
+#result .next-action {
+  padding: var(--space-3);
+  background: var(--outcome-bg);
+  border-radius: var(--radius-small);
+}
+#result details {
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+}
+#result bdi {
+  font-family: var(--font-domain);
+}
+footer {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+  font-size: 0.8125rem;
+}
+footer p {
+  margin-bottom: 0;
+}
+#clear {
+  margin-top: var(--space-3);
+}

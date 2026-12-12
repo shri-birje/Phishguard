@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Inspect URLs, messages, QR images and job offers privately on this device."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTMyIDQgNTYgMTN2MTdjMCAxNC05IDI0LTI0IDMwQzE3IDU0IDggNDQgOCAzMFYxM0wzMiA0WiIgZmlsbD0iIzBEMTcyOSIgc3Ryb2tlPSIjMjJEM0VFIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzIgN3Y1MGMxMy01IDIxLTE0IDIxLTI3VjE1TDMyIDdaIiBmaWxsPSIjMTY0Nzc3Ii8+CiAgPHBhdGggZD0iTTE5IDQ2VjE4aDE3bDkgOXY3bC04IDhIMjd2NGgtOFptOC0xM2g4bDMtM3YtMWwtMy0zaC04djdaIiBmaWxsPSIjRjFGNUY5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KICA8cGF0aCBkPSJtMzQgNDkgOC04aDdMMzcgNTNsLTMtNFoiIGZpbGw9IiMyMkQzRUUiLz4KPC9zdmc+Cg=="
+    />
+    <link rel="stylesheet" href="/src/web/styles.css" />
+    <title>PhishGuard | Inspect before you trust</title>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path
+          d="M8 16l-2 2a4 4 0 0 1-5-5l5-5a4 4 0 0 1 6 0m0 8a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2m-6 7 5-5"
+        />
+      </symbol>
+      <symbol id="i-message" viewBox="0 0 24 24">
+        <path d="M3 4h18v13H9l-6 4zm4 5h10M7 13h6" />
+      </symbol>
+      <symbol id="i-job" viewBox="0 0 24 24">
+        <path d="M3 8h18v12H3zm5 0V5h8v3M3 13c6 3 12 3 18 0m-9 1v3" />
+      </symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24">
+        <path
+          d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h3v3h3v3m0-6v-2m-6 8h2M3 12h6m3-9v5m0 5v6"
+        />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <path d="M5 10h14v11H5zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3" />
+      </symbol>
+    </svg>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="#home"
+          ><img
+            class="brand-mark"
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTMyIDQgNTYgMTN2MTdjMCAxNC05IDI0LTI0IDMwQzE3IDU0IDggNDQgOCAzMFYxM0wzMiA0WiIgZmlsbD0iIzBEMTcyOSIgc3Ryb2tlPSIjMjJEM0VFIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzIgN3Y1MGMxMy01IDIxLTE0IDIxLTI3VjE1TDMyIDdaIiBmaWxsPSIjMTY0Nzc3Ii8+CiAgPHBhdGggZD0iTTE5IDQ2VjE4aDE3bDkgOXY3bC04IDhIMjd2NGgtOFptOC0xM2g4bDMtM3YtMWwtMy0zaC04djdaIiBmaWxsPSIjRjFGNUY5IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KICA8cGF0aCBkPSJtMzQgNDkgOC04aDdMMzcgNTNsLTMtNFoiIGZpbGw9IiMyMkQzRUUiLz4KPC9zdmc+Cg=="
+            width="36"
+            height="36"
+            alt=""
+          />PhishGuard</a
+        >
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
+        <nav
+          class="site-navigation"
+          id="site-navigation"
+          aria-label="Primary navigation"
+        >
+          <a href="#home" data-page="home" aria-current="page">Home</a>
+          <a href="#tools" data-page="tools">Toolkit</a>
+          <a href="#how-it-works" data-page="how-it-works">How it works</a>
+          <a href="#about" data-page="about">About and privacy</a>
+        </nav>
+        <div class="header-actions">
+          <fieldset class="theme-control" aria-label="Color theme">
+            <label>
+              <input type="radio" name="color-theme" value="light" checked />
+              <span>Light</span>
+            </label>
+            <label>
+              <input type="radio" name="color-theme" value="dark" />
+              <span>Dark</span>
+            </label>
+          </fieldset>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section id="home-page" aria-label="PhishGuard product overview">
+        <section class="hero">
+          <div class="shell hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Privacy-first security</p>
+              <h1 tabindex="-1">
+                Inspect before<br class="hero-break" />
+                you trust<span>.</span>
+              </h1>
+              <p class="hero-intro">
+                Examine suspicious links, messages, recruitment offers and QR
+                codes with privacy-first security analysis.
+              </p>
+              <div class="hero-actions">
+                <a class="button primary" href="#inspect-url"
+                  >Start inspecting
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-arrow" /></svg
+                ></a>
+                <a class="button" href="#tools">Explore tools</a>
+              </div>
+              <p class="privacy-note">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-lock" />
+                </svg>
+                <span
+                  >Inspections run on your device. Inputs clear when you
+                  leave.</span
+                >
+              </p>
+            </div>
+            <figure
+              class="hero-visual"
+              role="img"
+              aria-label="A metallic shield and lock surrounded by illuminated orbital rings"
+            >
+              <svg
+                class="shield-art"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 640 505"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <defs>
+                  <radialGradient id="halo">
+                    <stop stop-color="#137ead" stop-opacity=".66" />
+                    <stop
+                      offset=".61"
+                      stop-color="#1c508e"
+                      stop-opacity=".25"
+                    />
+                    <stop offset="1" stop-color="#0b182d" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="rail" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#28557c" stop-opacity=".16" />
+                    <stop offset=".43" stop-color="#3b82f6" />
+                    <stop offset=".74" stop-color="#8beaff" />
+                    <stop offset="1" stop-color="#17698f" stop-opacity=".24" />
+                  </linearGradient>
+                  <linearGradient id="alloy" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#d7f7ff" />
+                    <stop offset=".25" stop-color="#76bcd9" />
+                    <stop offset=".45" stop-color="#285578" />
+                    <stop offset=".73" stop-color="#152b54" />
+                    <stop offset="1" stop-color="#8be5ef" />
+                  </linearGradient>
+                  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#addef2" />
+                    <stop offset=".34" stop-color="#366b97" />
+                    <stop offset=".69" stop-color="#101926" />
+                    <stop offset="1" stop-color="#3c8aa4" />
+                  </linearGradient>
+                  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#1f5780" />
+                    <stop offset=".42" stop-color="#142d50" />
+                    <stop offset=".75" stop-color="#0e1d35" />
+                    <stop offset="1" stop-color="#175277" />
+                  </linearGradient>
+                  <linearGradient id="reflection" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#c0f9fc" stop-opacity=".35" />
+                    <stop offset="1" stop-color="#58a4e0" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="lock-metal" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#ddf5fb" />
+                    <stop offset=".36" stop-color="#85d2e9" />
+                    <stop offset="1" stop-color="#39759a" />
+                  </linearGradient>
+                  <pattern
+                    id="art-grid"
+                    width="28"
+                    height="28"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <path
+                      d="M28 0H0v28"
+                      fill="none"
+                      stroke="#427296"
+                      stroke-opacity=".26"
+                    />
+                  </pattern>
+                  <filter id="glow"><feGaussianBlur stdDeviation="4" /></filter>
+                  <path
+                    id="shield-profile"
+                    d="M306 77C342 104 377 119 423 124l7 90c5 89-43 147-108 182-68-31-122-83-129-164l-5-91c42-10 80-28 118-64Z"
+                  />
+                  <path
+                    id="glass-profile"
+                    d="M307 100c34 23 65 36 103 42l7 73c5 79-35 128-95 161-60-30-107-77-114-146l-4-73c41-12 70-26 103-57Z"
+                  />
+                  <clipPath id="shield-clip">
+                    <use href="#glass-profile" />
+                  </clipPath>
+                </defs>
+                <path
+                  d="M31 59h578v388H31z"
+                  fill="url(#art-grid)"
+                  opacity=".5"
+                />
+                <ellipse
+                  cx="320"
+                  cy="249"
+                  rx="300"
+                  ry="227"
+                  fill="url(#halo)"
+                />
+                <g fill="none" stroke="#4d7b9e" opacity=".64">
+                  <path
+                    d="M54 175h53l26-26h43M466 133h57l23-23h39M56 326h50l31-29h45M453 326h41l47 38h44M456 205h76l24 18h34M138 113h28l24-24h32M176 375h-30l-29 31H66"
+                  />
+                  <path
+                    d="M28 106V56h50M562 56h50v50M28 400v50h50M562 450h50v-50M54 76h30m-30 10h17m488 340h25m-15-10h15"
+                  />
+                </g>
+                <g fill="#70c8e1">
+                  <circle cx="54" cy="175" r="2.5" />
+                  <circle cx="585" cy="110" r="2.5" />
+                  <circle cx="585" cy="364" r="2.5" />
+                  <circle cx="66" cy="406" r="2.5" />
+                  <circle cx="590" cy="223" r="2.5" />
+                  <circle cx="138" cy="113" r="2.5" />
+                </g>
+                <g class="orbit-rear" fill="none">
+                  <ellipse
+                    cx="320"
+                    cy="260"
+                    rx="251"
+                    ry="116"
+                    transform="rotate(-20 320 260)"
+                    stroke="url(#rail)"
+                    stroke-width="1.5"
+                  />
+                  <ellipse
+                    cx="320"
+                    cy="260"
+                    rx="210"
+                    ry="151"
+                    transform="rotate(32 320 260)"
+                    stroke="#537fab"
+                    stroke-dasharray="3 7"
+                    opacity=".7"
+                  />
+                  <ellipse
+                    cx="320"
+                    cy="260"
+                    rx="263"
+                    ry="130"
+                    transform="rotate(-20 320 260)"
+                    stroke="#406b90"
+                    opacity=".5"
+                  />
+                  <circle cx="511" cy="155" r="4" fill="#9aefff" />
+                  <circle cx="105" cy="310" r="3" fill="#6bd5ff" />
+                </g>
+                <ellipse
+                  cx="335"
+                  cy="423"
+                  rx="121"
+                  ry="13"
+                  fill="#050a17"
+                  opacity=".74"
+                  filter="url(#glow)"
+                />
+                <g class="shield-object">
+                  <use
+                    href="#shield-profile"
+                    transform="translate(23 -12)"
+                    fill="url(#edge)"
+                    stroke="#90cbe6"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M306 77l23-12c35 27 72 42 117 47l-23 12c-46-5-81-20-117-47ZM430 214l23-12c5 89-43 147-108 182l-23 12c65-35 113-93 108-182Z"
+                    fill="url(#edge)"
+                    stroke="#6aa7ca"
+                  />
+                  <use
+                    href="#shield-profile"
+                    fill="url(#alloy)"
+                    stroke="#a1d9ea"
+                    stroke-width="1.4"
+                  />
+                  <path
+                    d="M306 84c35 24 70 39 111 44l7 85c4 83-38 138-102 172-66-31-114-82-122-154l-5-85c42-12 76-29 111-62Z"
+                    fill="#091930"
+                    stroke="#101f36"
+                    stroke-width="2"
+                  />
+                  <use
+                    href="#glass-profile"
+                    fill="url(#glass)"
+                    stroke="#4d8eb9"
+                    stroke-width="1.5"
+                  />
+                  <g clip-path="url(#shield-clip)">
+                    <path
+                      d="M192 154h242v226H192z"
+                      fill="url(#art-grid)"
+                      opacity=".8"
+                    />
+                    <path
+                      d="M201 158l203-30-199 180Z"
+                      fill="url(#reflection)"
+                    />
+                    <path
+                      d="M223 198h38l20-16h66l22 19h38M221 268h36l17 19h88l24-21h34M247 310h32l13 19h42l25-19h29"
+                      fill="none"
+                      stroke="#79c9e8"
+                      opacity=".39"
+                    />
+                    <path
+                      class="shield-sheen"
+                      d="m149 328 12 17 298-221-12-17z"
+                      fill="#abf2ff"
+                      opacity=".2"
+                      filter="url(#glow)"
+                    />
+                  </g>
+                  <path
+                    d="M220 164l-12-7 6 72m185-77 11-10 7 76m-95 155 40-28"
+                    fill="none"
+                    stroke="#8ce3f6"
+                    stroke-width="1.4"
+                    opacity=".8"
+                  />
+                  <path
+                    d="M284 219v-22a32 32 0 0 1 64 0v22"
+                    transform="translate(7 -4)"
+                    fill="none"
+                    stroke="#16577f"
+                    stroke-width="11"
+                  />
+                  <path
+                    d="M284 219v-22a32 32 0 0 1 64 0v22"
+                    fill="none"
+                    stroke="url(#lock-metal)"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M272 215h86l8 7v47l-8 9h-86l-9-9v-45z"
+                    transform="translate(8 -4)"
+                    fill="#183d64"
+                    stroke="#649fc6"
+                  />
+                  <path
+                    d="M272 215h86l8 7v47l-8 9h-86l-9-9v-45z"
+                    fill="url(#lock-metal)"
+                    stroke="#a7e2f2"
+                  />
+                  <path
+                    d="M278 223h76l5 5v37l-5 5h-78l-6-6v-35z"
+                    fill="#173657"
+                    stroke="#8ed5ec"
+                  />
+                  <path
+                    d="M315 233a7 7 0 0 0-3 13l-2 11h10l-2-11a7 7 0 0 0-3-13Z"
+                    fill="#a1f1ff"
+                  />
+                </g>
+                <g class="orbit-front" fill="none">
+                  <path
+                    d="M81 308c20 68 133 94 271 52 127-39 207-107 207-160"
+                    stroke="#0897c3"
+                    stroke-width="4"
+                    opacity=".7"
+                    filter="url(#glow)"
+                  />
+                  <path
+                    d="M81 308c20 68 133 94 271 52 127-39 207-107 207-160"
+                    stroke="url(#rail)"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M85 319c19 67 145 92 280 48 126-41 204-106 205-153"
+                    stroke="#58a5db"
+                    opacity=".5"
+                  />
+                  <circle
+                    cx="489"
+                    cy="296"
+                    r="11"
+                    fill="#20cfe8"
+                    opacity=".38"
+                    filter="url(#glow)"
+                  />
+                  <circle cx="489" cy="296" r="4.8" fill="#a6f3ff" />
+                  <circle cx="151" cy="362" r="4" fill="#65c7fb" />
+                </g>
+              </svg>
+            </figure>
+          </div>
+        </section>
+        <section
+          class="shell landing-section"
+          id="tools"
+          aria-labelledby="toolkit-title"
+          data-reveal
+        >
+          <div class="section-heading">
+            <h2 id="toolkit-title" tabindex="-1">Security toolkit</h2>
+          </div>
+          <div class="toolkit-grid">
+            <a class="tool-card" href="#inspect-url"
+              ><span class="tool-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-link" /></svg
+              ></span>
+              <h3>URL scanner</h3>
+              <p>
+                Check a web address for misleading domains, brand resemblance
+                and suspicious structure.
+              </p>
+              <span class="card-action"
+                >Open tool
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg></span
+            ></a>
+            <a class="tool-card" href="#inspect-message"
+              ><span class="tool-icon"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="#i-message" /></svg
+              ></span>
+              <h3>Message analyser</h3>
+              <p>
+                Review social-engineering cues, requests for secrets and
+                embedded links.
+              </p>
+              <span class="card-action"
+                >Open tool
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg></span
+            ></a>
+            <a class="tool-card" href="#inspect-job"
+              ><span class="tool-icon"
+                ><svg class="icon" aria-hidden="true"><use href="#i-job" /></svg
+              ></span>
+              <h3>Job scam analyser</h3>
+              <p>
+                Check job offers for upfront fees, requests for secrets and
+                impersonation.
+              </p>
+              <span class="card-action"
+                >Open tool
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg></span
+            ></a>
+            <a class="tool-card" href="#inspect-qr"
+              ><span class="tool-icon"
+                ><svg class="icon" aria-hidden="true"><use href="#i-qr" /></svg
+              ></span>
+              <h3>QR scanner</h3>
+              <p>
+                Decode a QR image locally and inspect the web destination before
+                opening it.
+              </p>
+              <span class="card-action"
+                >Open tool
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg></span
+            ></a>
+          </div>
+        </section>
+        <section
+          class="process-section"
+          id="how-it-works"
+          aria-labelledby="process-title"
+          data-reveal
+        >
+          <div class="shell landing-section">
+            <div class="section-heading">
+              <h2 id="process-title" tabindex="-1">How it works</h2>
+              <p>
+                Findings help you verify a suspicious request through a trusted
+                source.
+              </p>
+            </div>
+            <ol class="process-grid">
+              <li>
+                <span class="step-number" aria-hidden="true">01</span>
+                <h3>Submit input</h3>
+                <p>Paste your text or select a QR image.</p>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">02</span>
+                <h3>Run local analysis</h3>
+                <p>PhishGuard checks the input in your browser.</p>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">03</span>
+                <h3>Inspect findings</h3>
+                <p>Read which indicators were found and what they mean.</p>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">04</span>
+                <h3>Decide what to do</h3>
+                <p>
+                  Use the findings to choose how to verify the request
+                  independently.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section
+          class="shell landing-section split-section"
+          id="example"
+          aria-labelledby="example-title"
+          data-reveal
+        >
+          <div class="split-copy">
+            <h2 id="example-title">See where a link actually leads.</h2>
+            <p>
+              A familiar brand can appear to the left of the actual registrable
+              domain. PhishGuard highlights that boundary so you can see which
+              part of the address controls the destination.
+            </p>
+            <button id="try-example" class="button" type="button">
+              Inspect this example
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </button>
+          </div>
+          <figure class="analysis-demo">
+            <figcaption>URL inspection <span>Example</span></figcaption>
+            <div class="demo-result">
+              <h3 id="example-verdict">
+                No actionable URL indicators detected
+              </h3>
+              <p class="domain-label">Registrable domain</p>
+              <bdi class="split-host" dir="ltr"
+                ><span class="subdomain">paypal.com.accounts.</span
+                ><wbr /><strong>example.org</strong></bdi
+              >
+              <p class="demo-finding">
+                <strong>Informational finding</strong><br />PayPal’s domain
+                appears in the subdomain. The registrable domain is
+                <bdi>example.org</bdi>.
+              </p>
+            </div>
+          </figure>
+        </section>
+        <section
+          class="privacy-section"
+          id="about"
+          aria-labelledby="privacy-title"
+          data-reveal
+        >
+          <div class="shell landing-section split-section">
+            <div class="split-copy">
+              <h2 id="privacy-title" tabindex="-1">
+                Privacy and analysis limits
+              </h2>
+              <p>
+                PhishGuard explains warning signs you can verify. The absence of
+                a warning does not establish that a message, job offer or
+                website is legitimate.
+              </p>
+            </div>
+            <dl class="privacy-list">
+              <div>
+                <dt>On-device processing</dt>
+                <dd>
+                  Inputs stay in memory for the current inspection. Clear the
+                  form or leave the tool to discard them.
+                </dd>
+              </div>
+              <div>
+                <dt>No background tracking</dt>
+                <dd>
+                  PhishGuard keeps no scan history, tracks no browsing history,
+                  and never opens submitted destinations automatically.
+                </dd>
+              </div>
+              <div>
+                <dt>External reputation</dt>
+                <dd id="static-reputation">
+                  This public version uses local checks. External reputation is
+                  not included.
+                </dd>
+                <dd>
+                  Private local development supports an optional reputation
+                  lookup with separate consent.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+        <section
+          class="shell landing-section split-section extension-section"
+          id="extension"
+          aria-labelledby="extension-title"
+          data-reveal
+        >
+          <div class="split-copy">
+            <p class="eyebrow">PhishGuard for your browser</p>
+            <h2 id="extension-title" tabindex="-1">
+              Inspect the tab you’re on.
+            </h2>
+            <p>
+              The Chrome and Edge extension checks the current tab when you
+              request it. You can also paste an address directly into the popup.
+            </p>
+            <details class="install-guide">
+              <summary>Install the extension locally</summary>
+              <ol>
+                <li>
+                  Run <code>npm ci --ignore-scripts</code> and
+                  <code>npm run build:extension</code> from the source folder.
+                  The build uses Node.js 24 and the Windows Python 3.12
+                  launcher.
+                </li>
+                <li>
+                  Open the browser’s Extensions page and enable Developer mode.
+                </li>
+                <li>
+                  Select <strong>Load unpacked</strong> and choose
+                  <code>build/extension</code>.
+                </li>
+              </ol>
+            </details>
+          </div>
+          <figure
+            class="extension-demo"
+            aria-label="Preview of a local URL result in the Chrome and Edge extension"
+          >
+            <figcaption>Browser extension</figcaption>
+            <div class="preview-window">
+              <div class="preview-brand">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-lock" />
+                </svg>
+                <strong>PhishGuard</strong>
+              </div>
+              <div class="preview-content">
+                <p class="preview-source">Current website · Local analysis</p>
+                <h3>No suspicious URL indicators detected</h3>
+                <p class="domain-label">Registrable domain</p>
+                <bdi class="split-host"><strong>example.com</strong></bdi>
+                <p class="preview-action">
+                  For an unexpected link, confirm with the sender or use a
+                  trusted bookmark.
+                </p>
+              </div>
+            </div>
+          </figure>
+        </section>
+      </section>
+      <section
+        id="workspace"
+        class="shell workspace"
+        aria-label="Inspection workspace"
+        hidden
+      >
+        <nav class="tool-navigation" aria-label="Inspection tools">
+          <button
+            type="button"
+            data-tool="url"
+            aria-controls="url-tool"
+            aria-pressed="true"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>
+            URL scanner</button
+          ><button
+            type="button"
+            data-tool="message"
+            aria-controls="message-tool"
+            aria-pressed="false"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-message" /></svg>
+            Message analyser</button
+          ><button
+            type="button"
+            data-tool="job"
+            aria-controls="job-tool"
+            aria-pressed="false"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-job" /></svg> Job
+            scam analyser</button
+          ><button
+            type="button"
+            data-tool="qr"
+            aria-controls="qr-tool"
+            aria-pressed="false"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-qr" /></svg> QR
+            scanner
+          </button>
+        </nav>
+        <p
+          id="workspace-status"
+          class="workspace-status"
+          role="status"
+          hidden
+        ></p>
+        <div id="url-tool" class="tool-pane">
+          <div class="intro">
+            <h1 tabindex="-1">URL scanner</h1>
+            <p>
+              Check a web address for impersonation and other suspicious
+              indicators before you open it.
+            </p>
+          </div>
+          <form id="scanner" autocomplete="off" class="panel scanner">
+            <label for="url">Web address</label>
+            <p id="input-help" class="field-help">
+              Enter the full address, including https:// or http://.
+            </p>
+            <div class="input-row">
+              <input
+                id="url"
+                type="text"
+                inputmode="url"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-describedby="input-help input-feedback"
+                placeholder="https://example.com/"
+                maxlength="32768"
+              />
+              <button class="primary" type="submit">Analyze URL</button>
+              <button class="secondary" type="button" id="clear">Clear</button>
+            </div>
+            <p id="input-feedback" class="field-error" hidden></p>
+          </form>
+          <details class="panel address-compare">
+            <summary>Compare with an expected address</summary>
+            <p id="comparison-help" class="field-help">
+              Enter a reference you obtained independently. Both addresses stay
+              on this device. A match cannot establish legitimacy.
+            </p>
+            <form id="compare-form" autocomplete="off">
+              <label for="reference-url">Expected web address</label>
+              <div class="input-row">
+                <input
+                  id="reference-url"
+                  type="text"
+                  inputmode="url"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  aria-describedby="comparison-help"
+                  placeholder="https://example.org/"
+                  maxlength="2048"
+                />
+                <button class="secondary" type="submit">
+                  Compare addresses
+                </button>
+              </div>
+            </form>
+            <p id="compare-status" role="status"></p>
+            <section
+              id="compare-result"
+              aria-label="Address differences"
+              hidden
+            ></section>
+          </details>
+          <p
+            id="announcement"
+            class="visually-hidden"
+            role="status"
+            aria-atomic="true"
+          ></p>
+          <section
+            id="result"
+            class="panel result"
+            aria-labelledby="verdict"
+            hidden
+          >
+            <div class="result-heading">
+              <h2 id="verdict"></h2>
+            </div>
+            <div class="destination" id="destination" hidden>
+              <p id="host-domain" class="result-domain"></p>
+              <p id="hostname-spelling" class="host-spelling" hidden></p>
+            </div>
+            <section
+              class="result-section"
+              id="evidence-section"
+              aria-label="URL findings"
+            >
+              <h3 id="evidence-heading">Actionable security indicators</h3>
+              <ul id="evidence" class="evidence"></ul>
+              <div id="placement" class="placement" hidden></div>
+              <h3 id="information-heading" hidden>Informational findings</h3>
+
+              <p id="resemblance-note" hidden>
+                Resemblance was found, but corroboration is insufficient for an
+                actionable warning. Informational resemblance does not establish
+                fraud.
+              </p>
+              <ul id="information" class="evidence"></ul>
+              <p id="empty-evidence">
+                The completed checks found no indicators to display.
+              </p>
+            </section>
+            <p id="coverage-note" class="coverage-note" hidden></p>
+            <div class="next-action">
+              <h3>What to do next</h3>
+              <p id="guidance"></p>
+            </div>
+            <details class="technical-details" id="hostname-details" hidden>
+              <summary>Full hostname and domain details</summary>
+              <dl id="host-details" class="host-details" hidden></dl>
+            </details>
+            <details class="technical-details">
+              <summary>Analysis coverage and technical details</summary>
+              <section class="result-section" aria-labelledby="checks-heading">
+                <h3 id="checks-heading">Analysis coverage</h3>
+                <ul id="checks" class="checks"></ul>
+              </section>
+            </details>
+          </section>
+          <p class="scan-idle">
+            Paste the complete link. A familiar name can appear in a subdomain
+            or path while the address points somewhere else.
+          </p>
+        </div>
+        <div id="message-tool" class="tool-pane" hidden>
+          <h1 tabindex="-1">Message analyser</h1>
+          <p class="tool-intro">
+            Paste suspicious text to check supported social-engineering cues and
+            embedded links on your device. Messages are cleared when you leave
+            this tool.
+          </p>
+          <p class="upload-note">
+            English and selected Hindi and Hinglish requests. Up to 8,000
+            characters.
+          </p>
+          <form id="message-form" class="panel tool-form">
+            <label for="message-text">Message text</label>
+            <textarea
+              id="message-text"
+              rows="5"
+              maxlength="8000"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Paste the text you want to check"
+            ></textarea>
+            <div class="tool-actions">
+              <button class="primary" type="submit">Analyze message</button
+              ><button id="message-clear" type="button">Clear message</button>
+            </div>
+          </form>
+          <section
+            id="message-result"
+            class="tool-result"
+            aria-live="polite"
+          ></section>
+        </div>
+        <div id="qr-tool" class="tool-pane" hidden>
+          <h1 tabindex="-1">QR scanner</h1>
+          <p class="tool-intro">
+            Check the destination of a QR code before opening it. The scanner
+            reads up to four codes per image on your device.
+          </p>
+          <div id="qr-drop" class="panel tool-form">
+            <h2>QR image</h2>
+            <p class="upload-note" id="qr-image-help">
+              PNG or JPEG · Up to 2 MB · 2,048 pixels per side · 4 million
+              pixels. You can also drop the image here.
+            </p>
+            <div class="tool-actions">
+              <label class="file-picker button primary">
+                <span>Choose QR image</span>
+                <input
+                  id="qr-file"
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  aria-describedby="qr-image-help"
+                />
+              </label>
+              <button id="qr-clear" type="button">Clear QR image</button>
+            </div>
+          </div>
+          <div id="qr-progress" hidden>
+            <progress aria-label="Decoding QR image"></progress>
+            <span role="status">Decoding on this device…</span>
+          </div>
+          <section
+            id="qr-result"
+            class="tool-result"
+            aria-live="polite"
+          ></section>
+        </div>
+
+        <div id="job-tool" class="tool-pane" hidden>
+          <h1 tabindex="-1">Job scam analyser</h1>
+          <p class="tool-intro">
+            Check a pasted job advert, recruiter message or internship offer for
+            contextual requests and domain relationships before you act.
+          </p>
+          <p class="upload-note">
+            English and selected Hindi and Hinglish requests. Up to 24,000
+            characters.
+          </p>
+          <form id="job-form" class="panel tool-form" autocomplete="off">
+            <label for="job-text">Job description or recruiter message</label>
+            <textarea
+              id="job-text"
+              rows="7"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="job-help job-count"
+              placeholder="Paste the offer or recruitment message you want to check"
+            ></textarea>
+            <p id="job-help" class="field-help">
+              Remove personal details and confidential values before pasting.
+            </p>
+            <p id="job-count" class="field-help" role="status">
+              0 of 24,000 characters.
+            </p>
+            <details class="job-optional">
+              <summary>Optional employer and contact details</summary>
+              <label for="job-employer">Claimed employer</label>
+              <input
+                type="text"
+                id="job-employer"
+                maxlength="120"
+                autocomplete="off"
+                placeholder="For example, Infosys"
+              />
+              <label for="job-email">Recruiter email address</label>
+              <input
+                id="job-email"
+                type="text"
+                inputmode="email"
+                maxlength="254"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="recruiter@example.com"
+              />
+              <label for="job-url">Job or application URL</label>
+              <input
+                id="job-url"
+                type="text"
+                inputmode="url"
+                maxlength="2048"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="https://example.com/careers"
+              />
+              <p class="field-help">
+                These details are compared locally. No mailbox verification or
+                destination lookup is performed.
+              </p>
+            </details>
+            <div class="tool-actions">
+              <button class="primary" type="submit">Analyze job offer</button
+              ><button id="job-clear" type="button">Clear job details</button>
+            </div>
+          </form>
+          <section
+            id="job-result"
+            class="tool-result"
+            aria-live="polite"
+            aria-label="Recruitment assessment"
+          ></section>
+        </div>
+      </section>
+      <noscript
+        ><p class="shell noscript">
+          JavaScript is required for local inspections.
+        </p></noscript
+      >
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div>
+          <a class="footer-brand" href="#home">PhishGuard</a>
+          <p>Local inspection for links, messages, job offers and QR images.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="#tools">Inspection tools</a
+          ><a href="#how-it-works">How it works</a
+          ><a href="#about">Privacy and analysis limits</a
+          ><a href="#extension">Browser extension</a>
+        </nav>
+      </div>
+    </footer>
+    <script type="module" src="/src/web/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "phishguard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.1 <25",
+    "npm": ">=11 <12"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/engine.test.mjs tests/message.test.mjs tests/recruitment.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src tests scripts",
+    "format:check": "prettier --check index.html src tests scripts package.json tsconfig.json vite.config.mjs .oxlintrc.json",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:browser",
+    "build:extension": "node scripts/extension/build.mjs"
+  },
+  "dependencies": {
+    "punycode": "2.3.1",
+    "qr": "0.7.2",
+    "tldts": "7.6.4"
+  },
+  "devDependencies": {
+    "oxlint": "1.96.0",
+    "playwright-core": "1.65.2",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.1"
+  },
+  "license": "UNLICENSED"
+}
